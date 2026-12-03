@@ -8,3 +8,5 @@ __pycache__/
 *.h5
 *.hdf5
 *.zarr/
+
+syd_portstevens_forcast/

@@ -32,12 +32,12 @@ The initial regenerated results reproduce the published estimator on all 196 com
 
 ## Regenerated figures
 
-The following figures were generated from the retained 200-day profiles with the settings above. Each line fit uses the same five-day centreline and retains the fitted intercept; the reconstruction is placed relative to the reference-day shallow centre for visual comparison. The first and last two days have no complete five-day window.
+The following figures and generated tables are stored outside Git at `/g/data/fu5/users/rd7475/eddy-tilt-methods/delta-weighting/bathtub-200day/`. They were generated from the retained 200-day profiles with the settings above. A local `figures/` directory is ignored by Git. Each line fit uses the same five-day centreline and retains the fitted intercept; the reconstruction is placed relative to the reference-day shallow centre for visual comparison. The first and last two days have no complete five-day window.
 
-- [`figures/bathtub-200day/bathtub_weight_power_fits.png`](figures/bathtub-200day/bathtub_weight_power_fits.png): fitted lines for p=1, 1/2, 1/3, 1/4 and 0 on four days.
-- [`figures/bathtub-200day/bathtub_p_sweep_selected.png`](figures/bathtub-200day/bathtub_p_sweep_selected.png): distance, direction and upper-200 m weight fraction across p on five selected days.
-- [`figures/bathtub-200day/bathtub_p_sweep_time.png`](figures/bathtub-200day/bathtub_p_sweep_time.png): the same diagnostics through time. Bearings at very small displacement are unstable, even where plotted.
-- `figures/bathtub-200day/bathtub_power_sweep.csv` and `metadata.json`: numerical data and source checksums for the figures.
+- `bathtub_weight_power_fits.png`: fitted lines for p=1, 1/2, 1/3, 1/4 and 0 on four days.
+- `bathtub_p_sweep_selected.png`: distance, direction and upper-200 m weight fraction across p on five selected days.
+- `bathtub_p_sweep_time.png`: the same diagnostics through time. Bearings at very small displacement are unstable, even where plotted.
+- `bathtub_power_sweep.csv` and `metadata.json`: numerical data and source checksums for the figures.
 
 To regenerate without replacing these files, use a new `--output` directory with `scripts/power_sweep.py` as above, and then run:
 
@@ -49,3 +49,11 @@ python scripts/plot_power_fits.py \
 ```
 
 The previous unit-scaling, weight-profile and climatology-sample figures are preserved in the retained `analysis/delta-audit/` research record described above; their original scripts have not all been made portable yet.
+
+## Climatology p=1/2 feasibility sample
+
+`compare_climatology_sample.py` compares the published p=1 tilt and provisional MOM6 p=1/2 Delta variant on the three retained SEACOFS vertical-profile partitions. It applies the released profile-count QC and SEACOFS 20-degree bearing offset. It checks the local p=1 variant against the exact archived release, and retains local eddy-days only where p=1 reproduces the published tilt table. Selecting the first ten eligible eddy IDs per partition is deterministic but **not random or representative**. An eddy-day is the unit in the summary; repeated days are not independent eddies. Windows at partition edges are checked by comparison with published results, but this small sample is not a substitute for a full-track analysis.
+
+The 2026-12-03 preliminary result, including paired records, selection, source checksums and plot, is stored on project storage at `/g/data/fu5/users/rd7475/eddy-tilt-methods/delta-weighting/climatology-p05-feasibility/`. It contains 583 valid matched eddy-days from 30 eddies. Median tilt distances are 14.47 km (p=1) and 14.88 km (p=0.5); median paired difference is +0.013 km and median absolute paired difference 0.46 km. Six paired eddy-days cross the 5 km distance threshold. These are feasibility results only and do not establish the effects on the complete climatology or manuscript. The study did not change the published code or dataset.
+
+For reproduction, use a suitable environment with NumPy, pandas, PyArrow and Matplotlib; supply the retained sample directory, the published pipeline release's `core/tilt.py`, the idealised experiment repository's `analysis/delta_tilt.py`, and a **new** output directory. See `python scripts/compare_climatology_sample.py --help` for options. The exact release archives and the original sample partitions remain in the retained experiment data directory. The variant's checksum is recorded in the output metadata; do not silently substitute a different source version.

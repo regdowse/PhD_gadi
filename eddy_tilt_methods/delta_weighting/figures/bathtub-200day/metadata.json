@@ -1,0 +1,45 @@
+{
+  "profiles": "/g/data/fu5/users/rd7475/mom6-eddy-experiments/retained-2026-12/analysis/results-beta_33s_90d-continuous-fixed/profiles.csv",
+  "profiles_sha256": "6683f65f939aae254635636a20e021c8a24fb1d60eb645ce5ab50758686f5c53",
+  "reference": "/g/data/fu5/users/rd7475/mom6-eddy-experiments/retained-2026-12/analysis/results-beta_33s_90d-continuous-fixed/delta_tilt.csv",
+  "reference_sha256": "380841c63f07a7476792c763369560205bbc0e1eb56b970f6a568280cf62fa3e",
+  "settings": {
+    "epsilon_km2": 1e-10,
+    "powers": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.3333333333333333,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "plot_days": [
+      30,
+      60,
+      120,
+      180,
+      197
+    ]
+  },
+  "script_sha256": "3fd3a75f0a7cf742d33a70375a02b156437182d780c723688954263c6041d16b",
+  "python": "3.11.7",
+  "numpy": "2.4.6",
+  "pandas": "3.1.1",
+  "scope": "exploratory bathtub weighting sweep; not a replacement for published estimates"
+}
